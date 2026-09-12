@@ -221,27 +221,54 @@ What stays: 三省堂's plain-text POS tag ｟名・ダナ｠ has no HTML
 markers, so its 名 survives as scoring input (known — harmless,
 documented noise).
 
-### Pass 2 — kanji roll-call
+### Pass 2 — kanji view: type each definition, highlight what is known
 
-Every remaining kanji occurrence, known or not:
+Same cleaned text as Pass 1, typed a first time with every **known**
+kanji highlighted and every **unknown** kanji bold. Kana and
+punctuation stay plain — they are never scored.
 
-- 三省堂: 5 occurrences (平, 等, 公, 平, 名) — **all known** → $5/5 = 1.0$
-- 小学館: 11 occurrences — **all known** → $11/11 = 1.0$
-- デジタル大辞泉: 12 occurrences — **all known** → $12/12 = 1.0$
-- 大辞泉: 12 occurrences — **all known** → $12/12 = 1.0$
+**三省堂国語辞典** — 5 occurrences, all known → $5/5 = 1.0$:
+
+> ふこうへい［］｟<mark>名</mark>・ダナ｠あつかいが<mark>平</mark><mark>等</mark>でないこと。（↔<mark>公</mark><mark>平</mark>）さ。
+
+**小学館例解学習国語** — 11 occurrences, all known → $11/11 = 1.0$:
+
+> ５ふこうへい【】 <mark>名</mark>・<mark>形</mark><mark>動</mark>だな フコーヘー<mark>公</mark><mark>平</mark>でないこと。えこひいきがあること。<mark>例</mark> な<mark>判</mark><mark>定</mark>。<mark>対</mark> <mark>公</mark><mark>平</mark>。
+
+**デジタル大辞泉** — 12 occurrences, all known → $12/12 = 1.0$:
+
+> ふ‐こうへい【】［<mark>名</mark>・<mark>形</mark><mark>動</mark>］<mark>公</mark><mark>平</mark>でないこと。<mark>片</mark><mark>寄</mark>りがあること。また、そのさま。「な<mark>扱</mark>いを<mark>受</mark>ける」[<mark>派</mark><mark>生</mark>]ふこうへいさ［<mark>名</mark>］
+
+**大辞泉 第二版** — 12 occurrences, all known → $12/12 = 1.0$:
+
+> ふ‐こうへい【】アクセント ふこ↓うへい <mark>名</mark>・<mark>形</mark><mark>動</mark>〙<mark>公</mark><mark>平</mark>でないこと。<mark>片</mark><mark>寄</mark>りがあること。また、そのさま。「―な<mark>扱</mark>いを<mark>受</mark>ける」<mark>派</mark><mark>生</mark> ふこうへいさ<mark>名</mark>〙
 
 Nobody has an unknown kanji left — the cleaning pass deleted every
-one. Kanji alone cannot separate these four; the decision moves to
-compounds entirely.
+one, so every kanji lights up. Kanji alone cannot separate these
+four; the decision moves to compounds entirely.
 
-### Pass 3 — compound roll-call
+### Pass 3 — compound view: type each definition again, highlight the words
 
-Distinct multi-kanji compounds, known (✓) vs unknown (✗):
+Same text typed a second time, now with every **known compound**
+highlighted and every **unknown** compound bold. Single kanji stay
+plain here — they already had their turn in Pass 2; only
+multi-kanji runs score as words.
 
-- 三省堂: ✓公平, ✓平等 → $2/2 = 1.0$
-- 小学館: ✓公平 | ✗判定, ✗形動 → $1/3 = 0.333$
-- デジタル大辞泉: ✓公平 | ✗形動, ✗派生, ✗片寄 → $1/4 = 0.25$
-- 大辞泉: ✓公平 | ✗形動, ✗派生, ✗片寄 → $1/4 = 0.25$
+**三省堂国語辞典** — ✓公平, ✓平等 → $2/2 = 1.0$:
+
+> ふこうへい［］｟名・ダナ｠あつかいが<mark>平等</mark>でないこと。（↔<mark>公平</mark>）さ。
+
+**小学館例解学習国語** — ✓公平 | ✗判定, ✗形動 → $1/3 = 0.333$:
+
+> ５ふこうへい【】 名・**形動**だな フコーヘー<mark>公平</mark>でないこと。えこひいきがあること。例 な**判定**。対 <mark>公平</mark>。
+
+**デジタル大辞泉** — ✓公平 | ✗形動, ✗派生, ✗片寄 → $1/4 = 0.25$:
+
+> ふ‐こうへい【】［名・**形動**］<mark>公平</mark>でないこと。**片寄**りがあること。また、そのさま。「な扱いを受ける」[**派生**]ふこうへいさ［名］
+
+**大辞泉 第二版** — ✓公平 | ✗形動, ✗派生, ✗片寄 → $1/4 = 0.25$:
+
+> ふ‐こうへい【】アクセント ふこ↓うへい 名・**形動**〙<mark>公平</mark>でないこと。**片寄**りがあること。また、そのさま。「―な扱いを受ける」**派生** ふこうへいさ名〙
 
 ### Pass 4 — score and rank
 
